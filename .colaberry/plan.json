@@ -103,23 +103,24 @@
       "demo": "Show end-to-end data flow from asset management to GIS with authentication via Active Directory.",
       "goal": "Establish core system infrastructure and basic integrations.",
       "name": "Initial Setup and Core Integration",
-      "week_end": 4,
-      "week_start": 1,
+      "week_end": 6,
+      "week_start": 6,
       "story_ids": [
         "STORY-001",
         "STORY-002"
       ],
       "starts_on": "2026-10-27",
       "ends_on": "2026-10-28",
-      "is_demo_target": false
+      "is_demo_target": false,
+      "is_roadmap": false
     },
     {
       "key": "r1",
       "demo": "Demonstrate asset lifecycle management with GIS data synchronization.",
       "goal": "Implement asset management features and GIS integration.",
       "name": "Asset Management and GIS Integration",
-      "week_end": 8,
-      "week_start": 5,
+      "week_end": 7,
+      "week_start": 7,
       "story_ids": [
         "STORY-004",
         "STORY-005",
@@ -127,51 +128,55 @@
       ],
       "starts_on": "2026-11-01",
       "ends_on": "2026-11-02",
-      "is_demo_target": false
+      "is_demo_target": false,
+      "is_roadmap": false
     },
     {
       "key": "r2",
       "demo": "Process a permit application from submission to approval with public portal interaction.",
       "goal": "Develop permitting processes and public portal.",
       "name": "Permitting and Licensing Module",
-      "week_end": 12,
-      "week_start": 9,
+      "week_end": 7,
+      "week_start": 7,
       "story_ids": [
         "STORY-006",
         "STORY-007"
       ],
       "starts_on": "2026-11-03",
       "ends_on": "2026-11-04",
-      "is_demo_target": false
+      "is_demo_target": false,
+      "is_roadmap": false
     },
     {
       "key": "r3",
       "demo": "Authenticate users with two-factor authentication and demonstrate PII handling.",
       "goal": "Enhance security features and user authentication.",
       "name": "Security and Authentication Enhancements",
-      "week_end": 16,
-      "week_start": 13,
+      "week_end": 8,
+      "week_start": 8,
       "story_ids": [
         "STORY-012"
       ],
       "starts_on": "2026-11-08",
       "ends_on": "2026-11-08",
-      "is_demo_target": false
+      "is_demo_target": false,
+      "is_roadmap": false
     },
     {
       "key": "r4",
       "demo": "Showcase integration with all specified external systems and final deployment setup.",
       "goal": "Complete system integrations and finalize deployment.",
       "name": "System Integrations and Final Deployment",
-      "week_end": 20,
-      "week_start": 17,
+      "week_end": 8,
+      "week_start": 8,
       "story_ids": [
         "STORY-010",
         "STORY-011"
       ],
       "starts_on": "2026-11-09",
       "ends_on": "2026-11-10",
-      "is_demo_target": false
+      "is_demo_target": true,
+      "is_roadmap": false
     }
   ],
   "stories": [
@@ -490,7 +495,7 @@
     "build_end": "2026-11-10",
     "demo_day": "2026-09-27",
     "build_weeks": 7,
-    "demo_release_key": null,
+    "demo_release_key": "r4",
     "roadmap_release_keys": [],
     "prep": [
       {
@@ -530,7 +535,9 @@
     "guardrails": [
       {
         "id": "REQ-010",
-        "statement": "The system must integrate with the City’s Windows Active Directory for single sign-on and two-factor authentication, and document PII handling in the security architecture."
+        "statement": "The system must integrate with the City’s Windows Active Directory for single sign-on and two-factor authentication, and document PII handling in the security architecture.",
+        "kind": "hard_rule",
+        "approver": null
       }
     ],
     "systems": [
@@ -544,7 +551,8 @@
       "resident",
       "billing manager",
       "project manager",
-      "system administrator"
+      "system administrator",
+      "City"
     ],
     "counts": {
       "requirements_total": 7,
@@ -558,6 +566,533 @@
       "agents_total": 0,
       "failure_paths_total": 34,
       "agents_by_autonomy": {}
-    }
+    },
+    "understanding": {
+      "entries": [
+        {
+          "dimension": "actors",
+          "heading": "Who uses it",
+          "statement": "Code enforcement officers review permits on the /permits page.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "actors",
+          "heading": "Who uses it",
+          "statement": "Residents use a public portal to submit code enforcement permit applications and schedule inspections.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "approval_points",
+          "heading": "What a person checks before it acts",
+          "statement": "Code enforcement permit applications are reviewed by staff and approved or rejected; the decision is reflected in the permit status.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "approval_points",
+          "heading": "What a person checks before it acts",
+          "statement": "User acceptance is recorded per scenario on /testing; the report says READY only when every scenario has been run and passed.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A .nojekyll file is committed so GitHub Pages publishes the .colaberry/ folder. (because Jekyll drops folders whose names start with a dot, which would hide the data files from the published page)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A deployment only counts once a system.deploy audit event (version, commit, host, database, checks, duration) has been written. (because the story's trust criterion makes the audit entry part of the deployment)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A failed deployment stops the server and is audited as system.deploy_failed where the database allows. (because a half-started system must not keep serving)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A migration is trusted only when record counts match and there are zero orphaned GIS links and zero unresolved links. (because the story's trust criterion, made strict)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A refused status move also discards the condition reading sent with it. (because half-applied updates would leave the record inconsistent)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A repeated submission with the same submission key returns the existing application. (because a retry must not create a duplicate application)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A rerun copies nothing already stored. (because the migration must be safe to run twice)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "A run lock stops two sync jobs racing, and every stopped run is audited as gis.sync_failed with stage, asset, error and a next step. (because two jobs could otherwise write the same feature twice)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Acceptance needs every scenario run and passing, not just no failures. (because an untested scenario is not evidence of no critical issues)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Accuracy is proven only as read back from the SIMULATED stand-in, not against ArcGIS Enterprise 11.3.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Active Directory sign-in and two-factor (REQ-010) were not part of this story; sign-in was a development stand-in until STORY-012.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "An incorrect password gets the same answer whether or not the user exists, and raises a logged alert. (because does not reveal which usernames exist)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "applyEdits is never retried; adds look up the asset tag first. (because a retried add could create a duplicate feature)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Billing is read from Caselle, not copied into this system. (because Caselle stays the system of record for billing)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Cityworks history is read-only, enforced in the database. (because allowed by REQ-012 and the safest cutover)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Code enforcement is the only permit type, so REQ-007 is only partly met.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Compliance checks before approval: code section verified and site inspected. (because working assumptions until the City confirms its rules)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Condition and maintenance are not sent to GIS.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Core functionalities for the first deployment are the health check and asset records. (because agreed with the student as the thinnest end-to-end path)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Discrepancies are flagged and audited, and the status is left for a person to change. (because the system should not decide an asset is out of service on its own)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Email is SIMULATED: no mail service is connected, so confirmations are shown on the portal and nothing is sent.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "ESRI error code 1019 for a missing feature needs checking against real 11.3.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Every GIS transaction is audited: gis.push, gis.push_failed, gis.pull, gis.mismatch, gis.sync_run, gis.sync_failed. (because the story's trust criterion)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Every permit action is written to the audit trail. (because the story's trust criterion)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Every public interaction is audited. (because the story's trust criterion)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Every tab reads plan, progress and manifest through one data module; tabs never fetch files themselves. (because so the page can be pointed at the real system later without rewriting tabs)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Final testing ran against SIMULATED Tyler, Caselle, ArcGIS and Cityworks stand-ins.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Local accounts with authenticator codes until Active Directory is available. (because this project cannot reach a directory; there is one place to plug AD in later)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Near-real-time replication (an option in REQ-002) is not built; backups are the only protection.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "No load test for about 80 users and no recurring maintenance schedules.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "No self-service password change or reset, no authenticator setup or QR codes, and no TLS in the server itself (deploy refuses to listen beyond this machine without a TLS proxy).",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Not penetration tested.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Not yet run against the City's real ArcGIS Enterprise 11.3; only against the SIMULATED stand-in.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Only code enforcement permits are offered.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "plan.json lists six extra releases keyed by UUID, with no dates and no stories, alongside r0–r4.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Proven on a SIMULATED Cityworks export only; table and column names must be checked against the City's real export.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "REQ-010 is not met: no Active Directory and no single sign-on.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Residents use a private link instead of accounts. (because no sign-up step for residents; accounts can be added later)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Role headers only work when a test asks createApp for them. (because nothing that starts the real system can bypass sign-in)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Spatial problems are flagged, never corrected: changed location text opens a location_review, and an invalid or out-of-area point never replaces a good one. (because geometry is owned by GIS)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Synchronization logs live in the append-only audit trail. (because the story's trust criterion)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "System connection indicators stay grey and 'not checked from here' until the running system reports a health check. (because nothing in the repo can observe a live connection)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Tested only against a SIMULATED Caselle stand-in; the interface is this project's own and must be mapped to Caselle's real API.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The audit trail has no retention or archiving policy, and gis.sync_run adds a row on every run.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The compliance checks are working assumptions for the City to confirm.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The data model is kept as a reviewable proposal file and no tables are created yet. (because the model needs the student's review before anything is built on it)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The knowledge base chat answers by matching keywords and ids against the page's data; it does not use a language model.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The other REQ-011 integrations (Granicus/311, ComplianceGO, Bluebeam, Utilisync, XpressBillPay) are not built.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The out-of-area check needs the layer to publish an extent and only applies to point layers.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The server uses Node 24 built-ins only (node:http, node:sqlite, node:test); there are no third-party packages to install.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The status moves and the condition scale were chosen during the build and need confirming with the City's asset managers.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The synced plan.json has no requirements, guardrails, systems or measures, an empty project name, and every release and due date set to 2026-09-20, which contradicts the plan in the STORY-000 brief (REQ-001 to REQ-017, releases r0–r4 from 2026-10-27 to 2026-11-12).",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "The system owns ASSET_TAG, NAME, ASSET_TYPE, STATUS and LOCATION_DESC; GIS owns geometry and all other attributes. A GIS edit to a system-owned field is audited as gis.mismatch and overwritten. (because neither side silently overwrites the other; agreed with the student)",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "User acceptance is not finished: 5 of 14 scenarios are recorded, so the report says NOT READY and the acceptance criterion is not ticked.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "constraints",
+          "heading": "What it has to live with",
+          "statement": "Workflow definitions are not migrated.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "current_workflow",
+          "heading": "How it starts, and how often",
+          "statement": "Assets move through a lifecycle with only allowed status moves; retired is final.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "data",
+          "heading": "The data it works on",
+          "statement": "Asset records are created and read over HTTP, are idempotent by asset tag, and every change is written to an append-only audit trail.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "data",
+          "heading": "The data it works on",
+          "statement": "Condition readings use a good/fair/poor/critical scale, are append-only, and the current condition is the latest by observed time.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "data",
+          "heading": "The data it works on",
+          "statement": "Permits, licenses, service requests, inspections and work orders are imported, with attachments stored, hash-verified and linked to their records.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "data",
+          "heading": "The data it works on",
+          "statement": "PII handling is documented; retention is left as a City decision.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "delivery_profile",
+          "heading": "How it is likely to be delivered",
+          "statement": "The Command Center is a static page at the repo root, published on GitHub Pages from main, that reads the .colaberry files at runtime.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "delivery_profile",
+          "heading": "How it is likely to be delivered",
+          "statement": "The system is deployed on-premises with `npm run deploy`, which opens the SQLite database, starts the HTTP server and checks /api/health and the asset records before declaring the deployment done.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "exceptions",
+          "heading": "What happens when things go wrong",
+          "statement": "A whole-layer comparison runs at least daily (or with --reconcile) and finds deleted features and edits that skipped editor tracking; deleted features are not recreated.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "exceptions",
+          "heading": "What happens when things go wrong",
+          "statement": "Brute force is limited per user, per address and per both; a session used from another IP or browser is ended.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "exceptions",
+          "heading": "What happens when things go wrong",
+          "statement": "Data entry errors name each wrong field; illegal or out-of-date status moves are refused and audited; condition discrepancies (critical but active, late older reading, retired with open work) are flagged for a person.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "exceptions",
+          "heading": "What happens when things go wrong",
+          "statement": "GIS sync failures are handled by kind: bad sign-in or rejected token (one refresh on expiry), timeouts with capped retries, and data mismatches on owned fields, unknown features or missing layer fields.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "exceptions",
+          "heading": "What happens when things go wrong",
+          "statement": "When Caselle cannot be reached, a billing request shows an error saying the connection failed.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "human_only_decisions",
+          "heading": "What stays a human call",
+          "statement": "Approving or rejecting a permit is a staff decision; before an approval the reviewer confirms that the code section was verified and the site inspected.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "integrations",
+          "heading": "What it talks to",
+          "statement": "Billing accounts are retrieved from Caselle over HTTP with timeouts and capped retries.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "integrations",
+          "heading": "What it talks to",
+          "statement": "Pushed GIS features are read back and compared; a mismatch is audited as gis.verify_failed.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "integrations",
+          "heading": "What it talks to",
+          "statement": "Pushes system-owned asset fields to an ArcGIS feature layer and pulls GIS-owned fields back over the ESRI REST API (generateToken, query with paging, applyEdits).",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "outputs",
+          "heading": "What it produces",
+          "statement": "A final test report is generated by npm run test-report from the full test suite, an end-to-end smoke test on a real deployment, and recorded acceptance results.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "outputs",
+          "heading": "What it produces",
+          "statement": "A staff dashboard at /assets shows the inventory with filter, search and paging, plus lifecycle, condition and maintenance tasks with overdue flags.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "outputs",
+          "heading": "What it produces",
+          "statement": "A submitted application gets a confirmation notification, and a scheduled inspection date is shown on the portal.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "outputs",
+          "heading": "What it produces",
+          "statement": "Migrated cases are viewable for look-up on /history and clearly marked as historical and read-only.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "outputs",
+          "heading": "What it produces",
+          "statement": "Sync errors are reviewable with npm run gis-log (-- --errors), GET /api/gis/log and GET /api/gis/status.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "security_context",
+          "heading": "What it must protect",
+          "statement": "Every billing transaction is logged with a timestamp and user ID.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "security_context",
+          "heading": "What it must protect",
+          "statement": "Every login attempt is audited with IP address and time before the answer is sent; if the audit cannot be written the login is refused.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "security_context",
+          "heading": "What it must protect",
+          "statement": "Residents reach their application with a private link, not an account.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "security_context",
+          "heading": "What it must protect",
+          "statement": "Sign-in is a salted scrypt password followed by a required TOTP code (RFC 6238), then a session in an HttpOnly SameSite=Strict cookie that expires after 30 minutes idle or 8 hours.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "systems",
+          "heading": "What it has to work with",
+          "statement": "Cityworks is the legacy system; its SQL export is migrated into read-only history.",
+          "standing": "from_build"
+        },
+        {
+          "dimension": "systems",
+          "heading": "What it has to work with",
+          "statement": "ESRI ArcGIS Enterprise 11.3 is the GIS of record; this build talks to a SIMULATED stand-in that speaks the same REST shapes.",
+          "standing": "from_build"
+        }
+      ],
+      "unanswered": [
+        "no one has said what would make this impressive",
+        "the one-sentence purpose is not written down",
+        "there is no baseline, so nothing can be measured against it later"
+      ]
+    },
+    "handoffs": [],
+    "artifacts": []
   }
 }
