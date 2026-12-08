@@ -209,12 +209,12 @@ Write `artifacts/capability/{slug}/50-tool-request.md` and the checklist in `doc
 **Produces:** `artifacts/capability/{slug}/60-filed.md`
 **Board row:** none, deliberately. Nothing is owed by you here, and a task telling you to wait is how a board fills up with items nobody can finish.
 
-The request is filed and sitting with Ali. Nothing here is yours to move.
+The request is filed and sitting with Ali and Kes; their answer shows on your Tab Board. Nothing here is yours to move.
 
 ### What to do
 
-The request is filed and sitting with Ali. Record its id so the decision can be found
-later without searching.
+The request is filed and sitting with Ali and Kes; their answer shows on your Tab Board
+(View request). Record its id so the decision can be found later without searching.
 
 Then **start another candidate**. Nothing here is yours to move, and waiting is not work.
 

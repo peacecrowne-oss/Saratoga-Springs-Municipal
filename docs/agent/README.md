@@ -65,7 +65,7 @@ You have done it by hand and you know what it costs. Now ask for the tool, with 
 
 ### Waiting on a decision
 
-The request is filed and sitting with Ali. Nothing here is yours to move.
+The request is filed and sitting with Ali and Kes; their answer shows on your Tab Board. Nothing here is yours to move.
 
 **Produces** `artifacts/capability/{slug}/60-filed.md`, and it counts when: It records the change request id, so the decision can be found later without searching.
 
@@ -78,7 +78,7 @@ Approved. The agent runs it and you check the output against what you produced b
 ## Two stages are not yours
 
 - **Waiting on the platform** (`platform_owed`) — The app has the machinery and no screen, or it half does this. Ali owes you a screen or a ruling. You are not blocked on yourself.
-- **Waiting on a decision** (`tool_requested`) — The request is filed and sitting with Ali. Nothing here is yours to move.
+- **Waiting on a decision** (`tool_requested`) — The request is filed and sitting with Ali and Kes; their answer shows on your Tab Board. Nothing here is yours to move.
 
 When you are at one of those, start another candidate. Four run in parallel for exactly this
 reason, so nobody waits on a decision that is not theirs to make.

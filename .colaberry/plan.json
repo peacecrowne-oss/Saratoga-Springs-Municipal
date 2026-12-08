@@ -200,7 +200,7 @@
         "Trust: Given the deployment process, when it completes, then an audit log entry is created with deployment details."
       ],
       "blocked_by": [],
-      "owner_agent": "IT Administrator",
+      "owner_agent": "System Deployment Coordinator",
       "failure_paths": [
         "Deployment fails due to network issues",
         "Core functionality does not initialize",
@@ -229,7 +229,7 @@
         "Trust: Ensure all GIS transactions are logged for audit."
       ],
       "blocked_by": [],
-      "owner_agent": "GIS Analyst",
+      "owner_agent": "GIS Integration Specialist",
       "failure_paths": [
         "REST endpoint authentication failure.",
         "Data mismatch between system and GIS.",
@@ -260,7 +260,7 @@
       "blocked_by": [
         "STORY-001"
       ],
-      "owner_agent": "Asset Manager",
+      "owner_agent": "Asset Management Implementer",
       "failure_paths": [
         "Asset data entry errors.",
         "Lifecycle status update failures.",
@@ -291,7 +291,7 @@
       "blocked_by": [
         "STORY-002"
       ],
-      "owner_agent": "GIS Analyst",
+      "owner_agent": "GIS Integration Specialist",
       "failure_paths": [
         "Data synchronization errors.",
         "GIS layer update failures.",
@@ -322,7 +322,7 @@
       "blocked_by": [
         "STORY-004"
       ],
-      "owner_agent": "Code Enforcement Officer",
+      "owner_agent": "Permitting Process Developer",
       "failure_paths": [
         "Permit application submission errors.",
         "Approval process failures.",
@@ -353,7 +353,7 @@
       "blocked_by": [
         "STORY-006"
       ],
-      "owner_agent": "Resident",
+      "owner_agent": "Permitting Process Developer",
       "failure_paths": [
         "Portal access issues.",
         "Application submission errors.",
@@ -382,7 +382,7 @@
         "Trust: All billing transactions must be logged with a timestamp and user ID for audit purposes."
       ],
       "blocked_by": [],
-      "owner_agent": "Billing Manager",
+      "owner_agent": "Billing Integration Specialist",
       "failure_paths": [
         "Caselle API is down",
         "Incorrect API credentials",
@@ -416,7 +416,7 @@
       "blocked_by": [
         "STORY-010"
       ],
-      "owner_agent": "Project Manager",
+      "owner_agent": "System Deployment Coordinator",
       "failure_paths": [
         "Critical issues found during testing",
         "User acceptance testing fails",
@@ -445,7 +445,7 @@
         "Trust: All login attempts must be recorded with IP address and timestamp for security auditing."
       ],
       "blocked_by": [],
-      "owner_agent": "System Administrator",
+      "owner_agent": "Security Enhancer",
       "failure_paths": [
         "Incorrect password entry",
         "Multi-factor authentication failure",
@@ -471,7 +471,7 @@
         "Given migrated data is designated read-only, when a user opens a historical case, then it is viewable for look-up and analysis and clearly marked read-only.",
         "Trust the migration only when a reconciliation report shows source and target record counts match and zero orphaned GIS relationships remain."
       ],
-      "owner_agent": "IT Administrator",
+      "owner_agent": "Data Migration Specialist",
       "failure_paths": [
         "Source export incomplete or schema drift between Cityworks versions",
         "Attachment volume exceeds transfer/storage limits",
@@ -482,13 +482,197 @@
       "due_baseline_on": "2026-11-02"
     }
   ],
-  "agents": [],
+  "agents": [
+    {
+      "id": "AGENT-001",
+      "name": "System Deployment Coordinator",
+      "owns": [
+        "STORY-001",
+        "STORY-011"
+      ],
+      "inputs": [],
+      "skills": [
+        "system deployment",
+        "user acceptance testing"
+      ],
+      "outputs": [
+        "Deployed system with core functionalities"
+      ],
+      "purpose": "Deploy the initial system with core functionalities and conduct final system testing and user acceptance.",
+      "trigger": "A project manager initiates deployment.",
+      "hard_rules": [
+        "REQ-010 — The system must integrate with the City’s Windows Active Directory for single sign-on and two-factor authentication, and document PII handling in the security architecture."
+      ],
+      "trigger_type": "manual",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Deployment issues that cannot be resolved automatically"
+      ]
+    },
+    {
+      "id": "AGENT-002",
+      "name": "GIS Integration Specialist",
+      "owns": [
+        "STORY-002",
+        "STORY-005"
+      ],
+      "inputs": [
+        "Deployed system with core functionalities"
+      ],
+      "skills": [
+        "GIS integration",
+        "data synchronization"
+      ],
+      "outputs": [
+        "Integrated GIS data"
+      ],
+      "purpose": "Integrate the system with ESRI ArcGIS Enterprise and synchronize asset data with GIS.",
+      "trigger": "System deployment completion",
+      "trigger_type": "event",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Integration failures with ESRI ArcGIS"
+      ]
+    },
+    {
+      "id": "AGENT-003",
+      "name": "Asset Management Implementer",
+      "owns": [
+        "STORY-004"
+      ],
+      "inputs": [
+        "Deployed system with core functionalities"
+      ],
+      "skills": [
+        "asset management",
+        "system configuration"
+      ],
+      "outputs": [
+        "Asset lifecycle management system"
+      ],
+      "purpose": "Implement asset lifecycle management to replace the current Cityworks system.",
+      "trigger": "System deployment completion",
+      "trigger_type": "event",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Issues with asset management implementation"
+      ]
+    },
+    {
+      "id": "AGENT-004",
+      "name": "Permitting Process Developer",
+      "owns": [
+        "STORY-006",
+        "STORY-007"
+      ],
+      "inputs": [
+        "Deployed system with core functionalities"
+      ],
+      "skills": [
+        "process development",
+        "web portal creation"
+      ],
+      "outputs": [
+        "Permitting processes",
+        "Public permit application portal"
+      ],
+      "purpose": "Develop permitting processes for various municipal functions and create a public portal for permit applications.",
+      "trigger": "System deployment completion",
+      "trigger_type": "event",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Permitting process development issues"
+      ]
+    },
+    {
+      "id": "AGENT-005",
+      "name": "Billing Integration Specialist",
+      "owns": [
+        "STORY-010"
+      ],
+      "inputs": [
+        "Deployed system with core functionalities"
+      ],
+      "skills": [
+        "billing integration",
+        "API usage"
+      ],
+      "outputs": [
+        "Billing integration with Caselle"
+      ],
+      "purpose": "Integrate the system with Caselle for billing purposes.",
+      "trigger": "System deployment completion",
+      "trigger_type": "event",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Integration issues with Caselle"
+      ]
+    },
+    {
+      "id": "AGENT-006",
+      "name": "Security Enhancer",
+      "owns": [
+        "STORY-012"
+      ],
+      "inputs": [
+        "Deployed system with core functionalities"
+      ],
+      "skills": [
+        "security protocol development",
+        "Active Directory integration"
+      ],
+      "outputs": [
+        "Enhanced security protocols"
+      ],
+      "purpose": "Enhance security protocols for user authentication, integrating with Windows Active Directory.",
+      "trigger": "System deployment completion",
+      "hard_rules": [
+        "REQ-010 — The system must integrate with the City’s Windows Active Directory for single sign-on and two-factor authentication, and document PII handling in the security architecture."
+      ],
+      "trigger_type": "event",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Security protocol enhancement issues"
+      ]
+    },
+    {
+      "id": "AGENT-007",
+      "name": "Data Migration Specialist",
+      "owns": [
+        "STORY-013"
+      ],
+      "inputs": [
+        "Deployed system with core functionalities"
+      ],
+      "skills": [
+        "data migration",
+        "GIS data handling"
+      ],
+      "outputs": [
+        "Migrated Cityworks data"
+      ],
+      "purpose": "Migrate Cityworks data while preserving GIS relationships and attached documents.",
+      "trigger": "System deployment completion",
+      "trigger_type": "event",
+      "approval_gates": [],
+      "autonomy_level": "acts_with_approval",
+      "escalation_rules": [
+        "Data migration issues"
+      ]
+    }
+  ],
   "project": {
     "name": "Municipal Asset Management and Permitting Software Solution",
     "descriptor": "A comprehensive system for managing municipal assets and permitting processes, integrating with existing city systems and ensuring secure, user-friendly interactions for both staff and public users.",
     "repo_url": "https://github.com/peacecrowne-oss/Saratoga-Springs-Municipal",
-    "plan_version": 4,
-    "plan_sha256": "6d393f2bc5252423d1ae81959514c520249ba9c5e759045c6c3eed8f7156b8b3"
+    "plan_version": 5,
+    "plan_sha256": "c7a7d9beb18e5b28f11ec480318ada707a643c14f674857e9ab6c784aa5d10e8"
   },
   "schedule": {
     "build_start": "2026-09-20",
@@ -563,9 +747,11 @@
       },
       "stories_total": 10,
       "releases_total": 5,
-      "agents_total": 0,
+      "agents_total": 7,
       "failure_paths_total": 34,
-      "agents_by_autonomy": {}
+      "agents_by_autonomy": {
+        "acts_with_approval": 7
+      }
     },
     "understanding": {
       "entries": [
@@ -1092,7 +1278,102 @@
         "there is no baseline, so nothing can be measured against it later"
       ]
     },
-    "handoffs": [],
-    "artifacts": []
+    "handoffs": [
+      {
+        "from_agent": "System Deployment Coordinator",
+        "to_agent": "Asset Management Implementer",
+        "via": "Deployed system with core functionalities"
+      },
+      {
+        "from_agent": "System Deployment Coordinator",
+        "to_agent": "Billing Integration Specialist",
+        "via": "Deployed system with core functionalities"
+      },
+      {
+        "from_agent": "System Deployment Coordinator",
+        "to_agent": "Data Migration Specialist",
+        "via": "Deployed system with core functionalities"
+      },
+      {
+        "from_agent": "System Deployment Coordinator",
+        "to_agent": "GIS Integration Specialist",
+        "via": "Deployed system with core functionalities"
+      },
+      {
+        "from_agent": "System Deployment Coordinator",
+        "to_agent": "Permitting Process Developer",
+        "via": "Deployed system with core functionalities"
+      },
+      {
+        "from_agent": "System Deployment Coordinator",
+        "to_agent": "Security Enhancer",
+        "via": "Deployed system with core functionalities"
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "Asset lifecycle management system",
+        "produced_by": [
+          "Asset Management Implementer"
+        ],
+        "read_by": []
+      },
+      {
+        "name": "Billing integration with Caselle",
+        "produced_by": [
+          "Billing Integration Specialist"
+        ],
+        "read_by": []
+      },
+      {
+        "name": "Deployed system with core functionalities",
+        "produced_by": [
+          "System Deployment Coordinator"
+        ],
+        "read_by": [
+          "Asset Management Implementer",
+          "Billing Integration Specialist",
+          "Data Migration Specialist",
+          "GIS Integration Specialist",
+          "Permitting Process Developer",
+          "Security Enhancer"
+        ]
+      },
+      {
+        "name": "Enhanced security protocols",
+        "produced_by": [
+          "Security Enhancer"
+        ],
+        "read_by": []
+      },
+      {
+        "name": "Integrated GIS data",
+        "produced_by": [
+          "GIS Integration Specialist"
+        ],
+        "read_by": []
+      },
+      {
+        "name": "Migrated Cityworks data",
+        "produced_by": [
+          "Data Migration Specialist"
+        ],
+        "read_by": []
+      },
+      {
+        "name": "Permitting processes",
+        "produced_by": [
+          "Permitting Process Developer"
+        ],
+        "read_by": []
+      },
+      {
+        "name": "Public permit application portal",
+        "produced_by": [
+          "Permitting Process Developer"
+        ],
+        "read_by": []
+      }
+    ]
   }
 }

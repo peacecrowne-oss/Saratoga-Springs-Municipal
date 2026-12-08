@@ -255,20 +255,95 @@ Demo day is 2026-09-27. Build ends 2026-11-10, and the week between them is demo
 ### 7. AI agents
 Source: `plan.agents[]` — one card each, with `name`, `purpose`, `trigger_type`, `trigger`, `inputs`, `outputs`, `autonomy_level`, `approval_gates` (what a person must release), `hard_rules` (what nobody can override; may be absent), `escalation_rules`, `skills` and `owns` (the story ids it owns, which you join back to the plan and the progress file). `plan.derived.counts.agents_by_autonomy` gives you the roster breakdown without counting them yourself. `plan.derived.handoffs` is the list of hand-offs: agent A produces something agent B reads.
 What is NOT there: whether any agent has ever run. There is no run history, no last-run time and no success rate in these files, because none of that exists until you build the agent and it starts running. Show the design, and show "no runs recorded" — never a zero success rate, which reads as an agent that ran and failed.
-Your plan does not carry a scoped agent roster yet, so build this tab from who owns each story:
-- **IT Administrator** — owns STORY-001, STORY-013
-- **GIS Analyst** — owns STORY-002, STORY-005
-- **Asset Manager** — owns STORY-004
-- **Code Enforcement Officer** — owns STORY-006
-- **Resident** — owns STORY-007
-- **Billing Manager** — owns STORY-010
-- **Project Manager** — owns STORY-011
-- **System Administrator** — owns STORY-012
+One card per agent. Each shows what fires it, what it reads and produces, how much it decides on its own, and when it must stop and ask:
 
-These are owners, not scoped agents — say so on the tab rather than presenting a job title as an AI agent.
+**System Deployment Coordinator** — Deploy the initial system with core functionalities and conduct final system testing and user acceptance.
+- Fires on: A project manager initiates deployment. (manual)
+- Produces: Deployed system with core functionalities
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Rules it enforces itself (nobody can override them): REQ-010 — The system must integrate with the City’s Windows Active Directory for single sign-on and two-factor authentication, and document PII handling in the security architecture.
+- Stops and asks when: Deployment issues that cannot be resolved automatically
+- Skills it needs: system deployment, user acceptance testing
+- Owns: STORY-001, STORY-011
+
+**GIS Integration Specialist** — Integrate the system with ESRI ArcGIS Enterprise and synchronize asset data with GIS.
+- Fires on: System deployment completion (event)
+- Reads: Deployed system with core functionalities
+- Produces: Integrated GIS data
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Stops and asks when: Integration failures with ESRI ArcGIS
+- Skills it needs: GIS integration, data synchronization
+- Owns: STORY-002, STORY-005
+
+**Asset Management Implementer** — Implement asset lifecycle management to replace the current Cityworks system.
+- Fires on: System deployment completion (event)
+- Reads: Deployed system with core functionalities
+- Produces: Asset lifecycle management system
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Stops and asks when: Issues with asset management implementation
+- Skills it needs: asset management, system configuration
+- Owns: STORY-004
+
+**Permitting Process Developer** — Develop permitting processes for various municipal functions and create a public portal for permit applications.
+- Fires on: System deployment completion (event)
+- Reads: Deployed system with core functionalities
+- Produces: Permitting processes, Public permit application portal
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Stops and asks when: Permitting process development issues
+- Skills it needs: process development, web portal creation
+- Owns: STORY-006, STORY-007
+
+**Billing Integration Specialist** — Integrate the system with Caselle for billing purposes.
+- Fires on: System deployment completion (event)
+- Reads: Deployed system with core functionalities
+- Produces: Billing integration with Caselle
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Stops and asks when: Integration issues with Caselle
+- Skills it needs: billing integration, API usage
+- Owns: STORY-010
+
+**Security Enhancer** — Enhance security protocols for user authentication, integrating with Windows Active Directory.
+- Fires on: System deployment completion (event)
+- Reads: Deployed system with core functionalities
+- Produces: Enhanced security protocols
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Rules it enforces itself (nobody can override them): REQ-010 — The system must integrate with the City’s Windows Active Directory for single sign-on and two-factor authentication, and document PII handling in the security architecture.
+- Stops and asks when: Security protocol enhancement issues
+- Skills it needs: security protocol development, Active Directory integration
+- Owns: STORY-012
+
+**Data Migration Specialist** — Migrate Cityworks data while preserving GIS relationships and attached documents.
+- Fires on: System deployment completion (event)
+- Reads: Deployed system with core functionalities
+- Produces: Migrated Cityworks data
+- Autonomy: **prepares, then waits for a human to release it**
+- Waits for a person, but the plan names no approval point for it. Show this as an open question on the card ("who releases this, and what do they check?"), never as an empty approval queue that looks finished.
+- Stops and asks when: Data migration issues
+- Skills it needs: data migration, GIS data handling
+- Owns: STORY-013
+
+How they hand work to each other, from `plan.derived.handoffs`. That list has one entry per thing passed; the diagram has ONE arrow per pair of agents, so the pairs are grouped for you here:
+- System Deployment Coordinator → Asset Management Implementer (Deployed system with core functionalities)
+- System Deployment Coordinator → Billing Integration Specialist (Deployed system with core functionalities)
+- System Deployment Coordinator → Data Migration Specialist (Deployed system with core functionalities)
+- System Deployment Coordinator → GIS Integration Specialist (Deployed system with core functionalities)
+- System Deployment Coordinator → Permitting Process Developer (Deployed system with core functionalities)
+- System Deployment Coordinator → Security Enhancer (Deployed system with core functionalities)
+Place the diagram's nodes in these columns, left to right:
+- Column 1: System Deployment Coordinator
+- Column 2: GIS Integration Specialist, Asset Management Implementer, Permitting Process Developer, Billing Integration Specialist, Security Enhancer, Data Migration Specialist
+- Crowded spots: System Deployment Coordinator feeds 6 agents. This is where labels collide, so check it first.
+
+Autonomy is not decoration. An agent marked "waits for approval" must have somewhere on this page showing what is waiting and who has to release it — otherwise the guardrail exists only in the plan.
 
 Each card shows two different skill facts, labelled apart: **skills it needs**, which is `skills[]` from the plan and is real data, and **skills built**, which nothing in these files records yet, so it reads "none built yet" rather than an empty box.
-**What good looks like:** a workflow diagram above the cards: one node per agent, laid out in the order work flows, ONE arrow per pair of agents (the grouped list above), labelled with what passes along it, and the trigger drawn as the entry point (an event, a schedule, a person). Every label stays readable: no label overlaps another label, an arrow or a node. Where one agent feeds several, spread the receiving nodes apart vertically and put each label near the receiving end of its own arrow, or, if it still does not fit, number the arrows and list the numbered labels in a key under the diagram. Check this at the narrowest width the page supports, not only at full width. Nodes are shaped or coloured by autonomy, so a reader can see at a glance where a human sits in the loop. Then an approval queue: for each agent that waits for a human, what it would be waiting on and who releases it (empty on real data, and saying so). Then the cards, each opening a detail page with its stories and their verification state.
+**What good looks like:** a workflow diagram above the cards: one node per agent, laid out in the order work flows, ONE arrow per pair of agents (the grouped list above), labelled with what passes along it, and the trigger drawn as the entry point (an event, a schedule, a person). Every label stays readable: no label overlaps another label, an arrow or a node. Where one agent feeds several, spread the receiving nodes apart vertically and put each label near the receiving end of its own arrow, or, if it still does not fit, number the arrows and list the numbered labels in a key under the diagram. Check this at the narrowest width the page supports, not only at full width. The whole diagram is visible at desktop width with no scrolling: nodes sit in the columns listed above when they are listed (never one tall stack), arrows run left to right into the next column, one that skips a column passes above or below the nodes between, and no two arrows share a line. Below 700px, drop the lines: stack the nodes in column order and list under each node what it hands to whom. Nodes are shaped or coloured by autonomy, so a reader can see at a glance where a human sits in the loop. Then an approval queue: for each agent that waits for a human, what it would be waiting on and who releases it (empty on real data, and saying so). Then the cards, each opening a detail page with its stories and their verification state.
 **What good looks like:** agent cards whose text reads cleanly: each label sits above its value, or the value column gets at least half the card width; no word ever breaks mid-word (wrap between words only); badges and pills stay inside the card and wrap onto their own line when space runs out. Check this at the narrowest width the page supports, not only at full width.
 
 ### 8. Knowledge base
@@ -280,6 +355,15 @@ Give it a question box that answers from the data on this page and cites which t
 
 ### 9. Data model
 The tables behind all of the above, with fields and relationships. Derive them from your own requirements — they are listed in full further down. Work through each one and ask what it has to store and what that thing is called in your domain. Do not name a table after a vendor: HelloSign is a system you talk to, an agreement is a thing you store. This is a starting point, not the answer — show me the model before you create the tables.
+Your agents already name the things that move through the system (`plan.derived.artifacts`, each with who produces and who reads it). A thing one agent produces and another reads has to be stored somewhere, so these are your candidate entities:
+- Asset lifecycle management system: made by Asset Management Implementer; leaves the system
+- Billing integration with Caselle: made by Billing Integration Specialist; leaves the system
+- Deployed system with core functionalities: made by System Deployment Coordinator; read by Asset Management Implementer, Billing Integration Specialist, Data Migration Specialist, GIS Integration Specialist, Permitting Process Developer, Security Enhancer
+- Enhanced security protocols: made by Security Enhancer; leaves the system
+- Integrated GIS data: made by GIS Integration Specialist; leaves the system
+- Migrated Cityworks data: made by Data Migration Specialist; leaves the system
+- Permitting processes: made by Permitting Process Developer; leaves the system
+- Public permit application portal: made by Permitting Process Developer; leaves the system
 Draw the diagram at runtime from `plan.derived.artifacts`, so it follows the plan. The proposed tables and fields are the student's own design, not plan content, so they live in `command-center/data-model.json` and are labelled "proposed, not built" on screen. That file is the one place this tab may read besides the plan, and it does not break the rule that plan content is never hard-coded.
 **What good looks like:** an entity-relationship diagram: a box per entity with its key fields, lines for the relationships with their cardinality, external inputs and outputs drawn at the edges. Each entity drills into its fields, which agents write it, which read it, and which requirements it serves.
 
